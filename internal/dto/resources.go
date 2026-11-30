@@ -23,8 +23,13 @@ type ResourceFields struct {
 }
 
 type Resource struct {
-	ResourceFields    `json:",inline"`
-	ID                int             `json:"-"`
+	ResourceFields `json:",inline"`
+
+	// ID stays the same across updates. Recreating the resource under the same name assigns a new ID.
+	//
+	//	A (object_id=41, version=2) -> deleted -> B (object_id=42, version=1)
+	ID int `json:"object_id" readonly:"true"`
+
 	CreatedAt         time.Time       `json:"created_at"`
 	UpdatedAt         time.Time       `json:"updated_at"`
 	DeletionTimestamp *time.Time      `json:"deletion_timestamp"`
