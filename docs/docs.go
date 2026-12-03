@@ -738,6 +738,11 @@ const docTemplate = `{
                 "namespace": {
                     "type": "string"
                 },
+                "object_id": {
+                    "description": "Stable across updates. Recreating the resource under the same name assigns a new ID.",
+                    "type": "integer",
+                    "readOnly": true
+                },
                 "resource_group": {
                     "type": "string"
                 },

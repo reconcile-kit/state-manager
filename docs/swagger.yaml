@@ -25,6 +25,10 @@ definitions:
         type: string
       namespace:
         type: string
+      object_id:
+        description: Stable across updates. Recreating the resource under the same name assigns a new ID.
+        readOnly: true
+        type: integer
       resource_group:
         type: string
       shard_id:
